@@ -1,185 +1,89 @@
 import { motion } from "framer-motion";
-import { useInView } from "react-intersection-observer";
-import {
-  Brain,
-  Car,
-  Dna,
-  GraduationCap,
-  Shield,
-  ShoppingCart,
-  Zap,
-} from "lucide-react";
+import { useState } from "react";
+import { projects } from "../data/content";
+import DashboardPreview from "./DashboardPreview";
 
-const containerVariants = {
-  hidden: { opacity: 0 },
-  visible: {
-    opacity: 1,
-    transition: {
-      staggerChildren: 0.2,
-    },
-  },
-};
+const FeaturedProjects = () => {
+  const [active, setActive] = useState(0);
+  const [view, setView] = useState(0);
+  const project = projects[active];
 
-const cardVariants = {
-  hidden: { y: 20, opacity: 0 },
-  visible: {
-    y: 0,
-    opacity: 1,
-    transition: {
-      type: "spring",
-      stiffness: 100,
-    },
-  },
-};
-
-const projects = [
-  {
-    title: "Skolasti",
-    tech: ["React", "Tamagui", "Redux", "REST APIs", "Jest", "Azure Blob"],
-    highlights: [
-      "Online course platform for coaches and educators to build, sell, and manage courses.",
-      "Implementing HOC-based feature flags to control features per subscription plan.",
-      "Developing cross-platform UI components within a shared Tamagui design system.",
-      "Implementing media and file upload/retrieval with Azure Blob Storage.",
-    ],
-    icon: <GraduationCap className="text-indigo-600" size={24} />,
-  },
-  {
-    title: "Blackdart",
-    tech: ["React", "TypeScript", "Tailwind", "Redux", "GraphQL", "Vite", "AI"],
-    highlights: [
-      "Contributed to an AI-powered enterprise dashboard for automated data monitoring and management.",
-      "Built Admin and Customer dashboards with real-time updates using Pusher JS.",
-      "Developed intelligent UI workflows for data refresh, status tracking, and analytics visualization.",
-      "Optimized large datasets using memoization, lazy loading, and efficient state management.",
-      "Validated AI-generated code and contributed to prompt engineering.",
-    ],
-    icon: <Brain className="text-indigo-600" size={24} />,
-  },
-  {
-    title: "GeneAura",
-    tech: ["React", "TypeScript", "Tailwind", "Redux", "GraphQL", "Framer Motion"],
-    highlights: [
-      "Developed Admin, Customer, and Partner dashboards with role-specific interfaces.",
-      "Implemented a robust RBAC system for secure, granular access control.",
-      "Integrated GraphQL with backend-driven sorting and pagination.",
-      "Delivered fully mobile-responsive Customer and Partner views.",
-      "Built a unified mobile-web integrated UI layer.",
-    ],
-    icon: <Dna className="text-indigo-600" size={24} />,
-  },
-  {
-    title: "NTL Management Suite",
-    tech: ["React", "React Native", "TypeScript", "Redux", "Bootstrap", "MUI", "Ant Design"],
-    highlights: [
-      "Designed responsive web interfaces using React, Redux, and modern UI libraries.",
-      "Implemented Google Maps integration for location selection.",
-      "Contributed to Android and iOS mobile apps using React Native.",
-      "Integrated REST and GraphQL APIs.",
-    ],
-    icon: <Car className="text-indigo-600" size={24} />,
-  },
-  {
-    title: "Splendid",
-    tech: ["React", "TypeScript", "Redux", "Bootstrap", "OAuth"],
-    highlights: [
-      "Built the complete admin dashboard independently.",
-      "Contributed to the brand dashboard and optimized API integrations.",
-      "Implemented OAuth for Instagram, Facebook, and YouTube.",
-    ],
-    icon: <ShoppingCart className="text-indigo-600" size={24} />,
-  },
-  {
-    title: "SafeCommute",
-    tech: ["React", "TypeScript", "Redux", "Bootstrap", "GraphQL"],
-    highlights: [
-      "Built scalable frontend modules.",
-      "Integrated GraphQL and REST APIs.",
-      "Developed reusable components that improved development speed by 30%.",
-    ],
-    icon: <Shield className="text-indigo-600" size={24} />,
-  },
-  {
-    title: "Witmer",
-    tech: ["React", "TypeScript", "WebSockets", "Playwright", "Selenium", "AI"],
-    highlights: [
-      "Built dynamic UI and real-time features using WebSockets.",
-      "Integrated AI services for intelligent, context-aware functionality.",
-      "Automated testing using Playwright and Selenium.",
-      "Integrated GraphQL and REST APIs.",
-    ],
-    icon: <Zap className="text-indigo-600" size={24} />,
-  },
-];
-
-export default function FeaturedProjects() {
-  const [ref, inView] = useInView({
-    triggerOnce: true,
-    threshold: 0.1,
-  });
+  const selectProject = (index: number) => {
+    setActive(index);
+    setView(0);
+  };
 
   return (
-    <section id="projects" className="py-20 bg-gray-50">
-      <div className="container mx-auto px-4">
-        <motion.h2
-          initial={{ opacity: 0, y: 20 }}
-          animate={inView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.6 }}
-          className="text-4xl font-bold text-center text-gray-800 mb-16"
-        >
-          Featured Projects
-        </motion.h2>
-        <motion.div
-          ref={ref}
-          variants={containerVariants}
-          initial="hidden"
-          animate={inView ? "visible" : "hidden"}
-          className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8"
-        >
-          {projects.map((project, index) => (
-            <motion.div
-              key={project.title}
-              variants={cardVariants}
-              whileHover={{
-                y: -10,
-                transition: { type: "spring", stiffness: 300 },
-              }}
-              className="bg-white rounded-xl overflow-hidden shadow-lg hover:shadow-2xl transition-all border border-gray-100"
-            >
-              <div className="p-6">
-                <h3 className="text-2xl font-bold text-gray-800 mb-3 flex items-center">
-                  {project.icon}
-                  <span className="ml-2">{project.title}</span>
-                </h3>
-                {/* <p className="text-gray-600 mb-4">{project.description}</p> */}
-                <div className="flex flex-wrap gap-2 mb-4">
-                  {project.tech.map((tech) => (
-                    <span
-                      key={tech}
-                      className="px-3 py-1 bg-gradient-to-r from-blue-500 to-purple-500 text-white text-sm rounded-full"
-                    >
-                      {tech}
-                    </span>
-                  ))}
-                </div>
-                <ul className="space-y-2 mb-4">
-                  {project.highlights.map((highlight, i) => (
-                    <motion.li
-                      key={i}
-                      className="text-gray-600 text-sm flex items-start"
-                      whileHover={{ x: 5 }}
-                      transition={{ type: "spring", stiffness: 300 }}
-                    >
-                      <span className="mr-2 text-blue-500">•</span>
-                      {highlight}
-                    </motion.li>
-                  ))}
-                </ul>
-              </div>
-            </motion.div>
+    <section id="projects" className="pt-24">
+      <h2 className="heading">Dashboards and apps I've worked on</h2>
+      <div className="grid gap-4 lg:grid-cols-[16rem_1fr]">
+        <ul className="flex min-w-0 gap-2 overflow-x-auto pb-2 lg:flex-col lg:overflow-visible lg:pb-0">
+          {projects.map((p, i) => (
+            <li key={p.name} className="shrink-0">
+              <button
+                type="button"
+                aria-pressed={i === active}
+                onClick={() => selectProject(i)}
+                className={`w-full rounded-2xl border px-4 py-3 text-left transition ${
+                  i === active ? "border-lime bg-lime text-ink" : "border-white/10 bg-panel hover:border-white/30"
+                }`}
+              >
+                <span className="block font-display font-semibold">{p.name}</span>
+                <span className={`hidden text-xs lg:block ${i === active ? "text-ink/70" : "text-zinc-500"}`}>
+                  {p.domain}
+                </span>
+              </button>
+            </li>
           ))}
-        </motion.div>
+        </ul>
+
+        <motion.article
+          key={project.name}
+          className="card grid min-w-0 content-start gap-8 md:p-8 xl:grid-cols-2"
+          initial={{ opacity: 0, y: 12 }}
+          animate={{ opacity: 1, y: 0 }}
+        >
+          <div>
+            <p className="text-sm text-lime">{project.domain}</p>
+            <h3 className="mt-1 font-display text-3xl font-semibold">{project.name}</h3>
+            <p className="mb-3 mt-6 text-xs uppercase tracking-widest text-zinc-500">What I did</p>
+            <ul className="space-y-3">
+              {project.contributions.map((item) => (
+                <li key={item} className="flex gap-3 text-sm text-zinc-300">
+                  <span className="text-lime">✦</span>
+                  {item}
+                </li>
+              ))}
+            </ul>
+            <ul className="mt-6 flex flex-wrap gap-2">
+              {project.tech.map((t) => (
+                <li key={t} className="rounded-full border border-white/10 px-3 py-1 text-xs text-zinc-400">{t}</li>
+              ))}
+            </ul>
+          </div>
+          <div>
+            <div className="mb-3 flex flex-wrap gap-2">
+              {project.views.map((name, i) => (
+                <button
+                  key={name}
+                  type="button"
+                  aria-pressed={i === view}
+                  onClick={() => setView(i)}
+                  className={`rounded-full px-3 py-1.5 text-xs font-medium ${
+                    i === view ? "bg-white text-ink" : "bg-white/5 text-zinc-400 hover:text-white"
+                  }`}
+                >
+                  {name} view
+                </button>
+              ))}
+            </div>
+            <DashboardPreview variant={active + view} />
+            <p className="mt-2 text-xs text-zinc-500">Illustrative layout, not a product screenshot.</p>
+          </div>
+        </motion.article>
       </div>
     </section>
   );
-}
+};
+
+export default FeaturedProjects;

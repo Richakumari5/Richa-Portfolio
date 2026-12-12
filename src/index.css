@@ -2,30 +2,49 @@
 @tailwind components;
 @tailwind utilities;
 
-@keyframes blob {
-  0% {
-    transform: translate(0px, 0px) scale(1);
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    color-scheme: dark;
   }
-  33% {
-    transform: translate(30px, -50px) scale(1.1);
+  section[id] {
+    scroll-margin-top: 6rem;
   }
-  66% {
-    transform: translate(-20px, 20px) scale(0.9);
+  body {
+    @apply bg-ink font-sans text-zinc-100 antialiased;
   }
-  100% {
-    transform: translate(0px, 0px) scale(1);
+  a:focus-visible,
+  button:focus-visible {
+    outline: 2px solid #c6f36b;
+    outline-offset: 2px;
   }
 }
 
-.animate-blob {
-  animation: blob 7s infinite;
+@layer components {
+  .card {
+    @apply rounded-3xl border border-white/10 bg-panel p-6;
+  }
+  .heading {
+    @apply mb-8 font-display text-3xl font-semibold tracking-tight md:text-4xl;
+  }
 }
 
-.animation-delay-2000 {
-  animation-delay: 2s;
+.marquee {
+  animation: marquee 30s linear infinite;
 }
 
-.animation-delay-4000 {
-  animation-delay: 4s;
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
 }
 
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .marquee,
+  .animate-ping {
+    animation: none;
+  }
+}
