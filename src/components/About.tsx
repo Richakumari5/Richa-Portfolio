@@ -66,12 +66,14 @@ const About = () => {
               specializing in building dynamic, user-friendly web applications. Experienced in integrating Graph API and REST APIs
               for data handling. Seeking a challenging role to contribute to organizational growth while further enhancing my technical skills
               and expertise. */}
-              A results-driven Front-End Developer with {experienceYears} years
-              of experience in React.js, React Native, TypeScript, and Redux.
-              Dedicated to building sleek, user-centric applications and
-              ensuring seamless API integrations. Passionate about clean code,
-              intuitive design, and crafting solutions that make a lasting
-              impact.
+              A skilled ReactJS and React Native Developer with {experienceYears}{" "}
+              years of experience building responsive, high-performance web
+              applications. Proficient in React.js, React Native, Redux,
+              TypeScript, and modern JavaScript (ES6+), with a strong focus on
+              reusable components and scalable front-end architectures.
+              Experienced in integrating REST and GraphQL APIs, along with AI
+              integrations, optimizing performance, and collaborating
+              effectively with cross-functional teams.
             </motion.p>
             <div className="grid grid-cols-2 gap-4">
               <motion.div
@@ -83,8 +85,8 @@ const About = () => {
                 <h3 className="font-semibold mb-1">Frontend</h3>
                 <p className="text-sm text-gray-600">
                   {/* React, TypeScript, Redux */}
-                  React, TypeScript, React Native, Redux, UI/UX Design,
-                  Component Architecture, Responsive Development
+                  React, React Native, TypeScript, Redux, Tamagui, Tailwind CSS,
+                  Reusable Components, Responsive Development
                 </p>
               </motion.div>
               <motion.div
@@ -96,8 +98,8 @@ const About = () => {
                 <h3 className="font-semibold mb-1">Problem Solving</h3>
                 <p className="text-sm text-gray-600">
                   {/* API Integration, Testing */}
-                  API Integration, Data Flow Management, Automated Testing,
-                  Debugging, Performance Tuning
+                  REST &amp; GraphQL Integration, AI Integration, Automated
+                  Testing, Performance Optimization
                 </p>
               </motion.div>
             </div>

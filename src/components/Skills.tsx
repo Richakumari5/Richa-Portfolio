@@ -37,44 +37,49 @@ const cardVariants = {
 
 const skills = [
   {
-    category: 'Languages',
+    category: "Languages",
     icon: <Code2 className="w-6 h-6" />,
-    items: ['HTML5', 'CSS3', 'JavaScript (ES6+)', 'TypeScript', 'Python'],
+    items: ["HTML5", "CSS3", "JavaScript (ES6+)", "TypeScript", "Python"],
   },
   {
-    category: 'Frontend',
+    category: "Frameworks & Libraries",
     icon: <Layout className="w-6 h-6" />,
-    items: ['React.js', 'Redux', 'Redux Toolkit', 'React Router', 'React Native'],
+    items: ["React.js", "React Native", "Redux", "React Router", "Framer Motion"],
   },
   {
-    category: 'State Management',
-    icon: <Database className="w-6 h-6" />,
-    items: ['Redux', 'Context API', 'Redux Toolkit'],
-  },
-  {
-    category: 'Version Control & DevOps',
-    icon: <Terminal className="w-6 h-6" />,
-    items: ['VS Code', 'Bitbucket', 'Git', 'Docker'],
-  },
-  {
-    category: 'Testing & Automation',
-    icon: <TestTube className="w-6 h-6" />,
-    items: ['Playwright', 'Selenium'],
-  },
-  {
-    category: 'API Integration & Services',
-    icon: <Globe className="w-6 h-6" />,
-    items: ['REST APIs', 'GraphQL', 'Axios', 'Fetch API', 'Apollo Client', 'WebSocket'],
-  },
-  {
-    category: 'Performance Optimization & Tools',
-    icon: <Cpu className="w-6 h-6" />,
-    items: ['Code Splitting', 'Lazy Loading', 'Webpack', 'Babel', 'Vite'],
-  },
-  {
-    category: 'UI/UX & Design Systems',
+    category: "UI & Design Systems",
     icon: <Box className="w-6 h-6" />,
-    items: ['Bootstrap', 'framer-motion', 'Styled-components', 'Tailwind CSS'],
+    items: ["Tailwind CSS", "Tamagui", "Material-UI", "Ant Design", "Radix UI", "Bootstrap"],
+  },
+  {
+    category: "State & Forms",
+    icon: <Database className="w-6 h-6" />,
+    items: ["Redux", "Context API", "Formik", "Yup"],
+  },
+  {
+    category: "API & Real-Time",
+    icon: <Globe className="w-6 h-6" />,
+    items: ["REST APIs", "GraphQL", "Axios", "Fetch API", "Pusher JS", "WebSockets"],
+  },
+  {
+    category: "Testing & Automation",
+    icon: <TestTube className="w-6 h-6" />,
+    items: ["Jest", "Playwright", "Selenium", "Web Scraping (Playwright)"],
+  },
+  {
+    category: "Tools & Deployment",
+    icon: <Terminal className="w-6 h-6" />,
+    items: ["Git", "GitHub", "Bitbucket", "Vite", "npm / Yarn / nvm", "Jenkins", "AWS S3", "Azure Blob Storage", "Azure DevOps Boards"],
+  },
+  {
+    category: "Additional Skills",
+    icon: <Cpu className="w-6 h-6" />,
+    items: ["Problem Solving", "Instagram & Facebook APIs (R&D)", "xlsx / react-csv", "React Toastify / SweetAlert"],
+  },
+  {
+    category: "Currently Learning",
+    icon: <GitBranch className="w-6 h-6" />,
+    items: ["Node.js", "Express.js"],
   },
 ];
 

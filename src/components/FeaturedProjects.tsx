@@ -3,10 +3,11 @@ import { useInView } from "react-intersection-observer";
 import {
   Brain,
   Car,
-  ExternalLink,
-  Github,
-  ShoppingBagIcon,
+  Dna,
+  GraduationCap,
+  Shield,
   ShoppingCart,
+  Zap,
 } from "lucide-react";
 
 const containerVariants = {
@@ -31,114 +32,83 @@ const cardVariants = {
   },
 };
 
-// const projects = [
-//   {
-//     title: "Splendid",
-//     // description:
-//     //   "A high-performance dashboard with OAuth integration for social media platforms.",
-//     tech: ["React", "TypeScript", "Redux", "OAuth"],
-//     highlights: [
-//       "Designed and developed dashboard with React and TypeScript",
-//       "Implemented OAuth for Instagram, Facebook, and YouTube",
-//       "Optimized API connections for better performance",
-//     ],
-//     icon: <ShoppingCart className="text-indigo-600" size={24} />,
-//   },
-//   {
-//     title: "Keyon",
-//     // description:
-//     //   "Scalable front-end application with GraphQL and REST API integration.",
-//     tech: ["React", "TypeScript", "GraphQL", "Redux"],
-//     highlights: [
-//       "Developed responsive and scalable front-end",
-//       "Integrated GraphQL and REST APIs",
-//       "Reduced development time by 30% with reusable components",
-//     ],
-//     icon: <Car className="text-indigo-600" size={24} />,
-
-//   },
-//   {
-//     title: "Witmer",
-//     // description:
-//     //   "Feature-rich application with real-time updates and automated testing.",
-//     tech: ["React", "TypeScript", "WebSocket", "Playwright"],
-//     highlights: [
-//       "Enhanced front-end with dynamic designs",
-//       "Implemented WebSocket for live updates",
-//       "Automated testing reducing manual effort by 40%",
-//     ],
-//     icon: <Brain className="text-indigo-600" size={24} />,
-
-//   },
-// ];
 const projects = [
   {
-    title: "Blackdart (AI Platform)",
-    tech: ["React", "TypeScript", "GraphQL", "Redux", "AI"],
+    title: "Skolasti",
+    tech: ["React", "Tamagui", "Redux", "REST APIs", "Jest", "Azure Blob"],
     highlights: [
-      "Developed AI-powered enterprise dashboards for automated data monitoring and analytics.",
-      "Built Admin and Customer dashboards with real-time updates and dynamic UI workflows.",
-      "Integrated GraphQL APIs for efficient data fetching and synchronization.",
-      "Optimized large-scale applications using memoization, lazy loading, and state management.",
-      "Performed validation and testing of AI-generated code to ensure accuracy and reliability.",
-      "Contributed to prompt engineering to improve the quality and consistency of AI-generated outputs.",
+      "Online course platform for coaches and educators to build, sell, and manage courses.",
+      "Implementing HOC-based feature flags to control features per subscription plan.",
+      "Developing cross-platform UI components within a shared Tamagui design system.",
+      "Implementing media and file upload/retrieval with Azure Blob Storage.",
+    ],
+    icon: <GraduationCap className="text-indigo-600" size={24} />,
+  },
+  {
+    title: "Blackdart",
+    tech: ["React", "TypeScript", "Tailwind", "Redux", "GraphQL", "Vite", "AI"],
+    highlights: [
+      "Contributed to an AI-powered enterprise dashboard for automated data monitoring and management.",
+      "Built Admin and Customer dashboards with real-time updates using Pusher JS.",
+      "Developed intelligent UI workflows for data refresh, status tracking, and analytics visualization.",
+      "Optimized large datasets using memoization, lazy loading, and efficient state management.",
+      "Validated AI-generated code and contributed to prompt engineering.",
     ],
     icon: <Brain className="text-indigo-600" size={24} />,
   },
   {
     title: "GeneAura",
-    tech: [
-      "React",
-      "TypeScript",
-      "Redux",
-      "GraphQL",
-      "Tailwind",
-      "Framer Motion",
-    ],
+    tech: ["React", "TypeScript", "Tailwind", "Redux", "GraphQL", "Framer Motion"],
     highlights: [
-      "Developed Admin, Customer, and Partner dashboards with role-based access control (RBAC).",
-      "Built a unified mobile–web responsive UI for seamless cross-device experience.",
-      "Integrated GraphQL with backend-driven sorting and pagination for scalability.",
-      "Designed optimized workflows for different user roles improving usability and efficiency.",
-      "Implemented responsive layouts tailored specifically for mobile-first experiences.",
+      "Developed Admin, Customer, and Partner dashboards with role-specific interfaces.",
+      "Implemented a robust RBAC system for secure, granular access control.",
+      "Integrated GraphQL with backend-driven sorting and pagination.",
+      "Delivered fully mobile-responsive Customer and Partner views.",
+      "Built a unified mobile-web integrated UI layer.",
     ],
-    icon: <Brain className="text-indigo-600" size={24} />,
+    icon: <Dna className="text-indigo-600" size={24} />,
   },
   {
     title: "NTL Management Suite",
-    tech: ["React", "React Native", "TypeScript", "Redux", "Google Maps"],
+    tech: ["React", "React Native", "TypeScript", "Redux", "Bootstrap", "MUI", "Ant Design"],
     highlights: [
-      "Developed responsive web interfaces using React, Redux, and modern UI libraries.",
-      "Contributed to cross-platform mobile applications using React Native.",
-      "Integrated Google Maps for accurate location selection and address handling.",
-      "Connected REST and GraphQL APIs for real-time data operations.",
-      "Enhanced usability with scalable and user-friendly UI components.",
+      "Designed responsive web interfaces using React, Redux, and modern UI libraries.",
+      "Implemented Google Maps integration for location selection.",
+      "Contributed to Android and iOS mobile apps using React Native.",
+      "Integrated REST and GraphQL APIs.",
     ],
     icon: <Car className="text-indigo-600" size={24} />,
   },
   {
     title: "Splendid",
-    tech: ["React", "TypeScript", "Redux", "OAuth"],
+    tech: ["React", "TypeScript", "Redux", "Bootstrap", "OAuth"],
     highlights: [
-      "Built a high-performance admin dashboard using React and TypeScript.",
-      "Contributed to brand dashboard development with optimized API integrations.",
-      "Implemented OAuth authentication for Instagram, Facebook, and YouTube APIs.",
-      "Designed reusable and scalable components to accelerate development.",
-      "Improved application performance through efficient state and API handling.",
+      "Built the complete admin dashboard independently.",
+      "Contributed to the brand dashboard and optimized API integrations.",
+      "Implemented OAuth for Instagram, Facebook, and YouTube.",
     ],
     icon: <ShoppingCart className="text-indigo-600" size={24} />,
   },
   {
-    title: "Witmer",
-    tech: ["React", "TypeScript", "WebSocket", "Playwright", "Selenium"],
+    title: "SafeCommute",
+    tech: ["React", "TypeScript", "Redux", "Bootstrap", "GraphQL"],
     highlights: [
-      "Built dynamic UI with real-time features using WebSocket integration.",
-      "Implemented automated UI and functional testing using Playwright and Selenium.",
-      "Ensured seamless real-time data synchronization across modules.",
-      "Developed scalable component structures for complex workflows.",
-      "Optimized performance and reduced load times across the application.",
+      "Built scalable frontend modules.",
+      "Integrated GraphQL and REST APIs.",
+      "Developed reusable components that improved development speed by 30%.",
     ],
-    icon: <Brain className="text-indigo-600" size={24} />,
+    icon: <Shield className="text-indigo-600" size={24} />,
+  },
+  {
+    title: "Witmer",
+    tech: ["React", "TypeScript", "WebSockets", "Playwright", "Selenium", "AI"],
+    highlights: [
+      "Built dynamic UI and real-time features using WebSockets.",
+      "Integrated AI services for intelligent, context-aware functionality.",
+      "Automated testing using Playwright and Selenium.",
+      "Integrated GraphQL and REST APIs.",
+    ],
+    icon: <Zap className="text-indigo-600" size={24} />,
   },
 ];
 

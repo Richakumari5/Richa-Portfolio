@@ -4,17 +4,30 @@ import { motion } from "framer-motion";
 
 const experiences = [
   {
-    title: "Software Engineer II",
-    company: "Blackdart Labs Private Limited",
-    period: "Mar 2026 - Present",
+    title: "Software Engineer",
+    company: "InovarTech Private Limited",
+    period: "Jul 2026 - Present",
     description: [
-      "Developing AI-powered enterprise dashboards using React, TypeScript, and GraphQL",
-      "Building Admin and Customer dashboards with dynamic real-time data updates",
-      "Optimizing performance for large datasets using memoization and lazy loading",
-      "Designing scalable and reusable component architecture",
-      "Integrating GraphQL APIs for seamless real-time synchronization",
-      "Performed validation and testing of AI-generated code, identifying issues and improving output reliability",
-      "Contributed to prompt engineering strategies to enhance the quality, accuracy, and consistency of AI-generated code",
+      "Building Skolasti (skolasti.com), an online course platform for coaches and educators to build, sell, and manage courses",
+      "Implementing a centralized feature flag system using Higher-Order Components to enable or disable features per subscription plan from a single control point",
+      "Developing responsive, cross-platform UI components with Tamagui within a shared design system",
+      "Managing application state with Redux across the learner and coach experiences",
+      "Integrating REST APIs for course, content, and user workflows",
+      "Implementing media and file upload/retrieval using Azure Blob Storage",
+      "Using GitHub for pull-request code reviews and Azure DevOps Boards for Agile sprint tracking",
+    ],
+  },
+  {
+    title: "Software Engineer",
+    company: "Blackdart Labs Private Limited",
+    period: "Mar 2026 - Jul 2026",
+    description: [
+      "Contributed to a high-end AI-powered enterprise dashboard for automated data monitoring and management",
+      "Built scalable Admin and Customer dashboards with dynamic, real-time updates driven by backend processes",
+      "Implemented real-time updates using Pusher JS to reflect backend status changes without manual refresh",
+      "Integrated GraphQL APIs for efficient data fetching and real-time synchronization",
+      "Optimized performance for large datasets using memoization, lazy loading, and efficient state management",
+      "Validated and tested AI-generated code, and contributed to prompt engineering to improve its quality and consistency",
     ],
   },
   {
@@ -22,12 +35,13 @@ const experiences = [
     company: "Energetics.ai Private Limited",
     period: "Nov 2023 - Feb 2026",
     description: [
-      "Developed responsive web and mobile applications using React, React Native, and TypeScript",
-      "Optimized API integrations for improved performance and seamless user experiences",
-      "Implemented WebSocket for real-time updates and live notifications",
-      "Worked with Redux for efficient state management across platforms",
-      "Automated UI and functional testing reducing manual efforts by 40%",
-      "Integrated OAuth for Instagram, Facebook, and YouTube APIs",
+      "Developed Admin, Customer, and Partner dashboards with role-based access control (RBAC)",
+      "Built responsive web interfaces with React, and contributed to Android and iOS apps with React Native",
+      "Integrated REST and GraphQL APIs, including backend-driven sorting and pagination",
+      "Implemented OAuth for Instagram, Facebook, and YouTube",
+      "Built real-time features using WebSockets and integrated AI services for context-aware functionality",
+      "Automated testing using Playwright and Selenium",
+      "Developed reusable components that improved development speed by 30%",
     ],
   },
   {
@@ -35,9 +49,9 @@ const experiences = [
     company: "Spincotech Systems LLP",
     period: "Dec 2022 - Nov 2023",
     description: [
-      "Managed supply chain and customer support operations using SAP Business ByDesign",
-      "Led virtual team meetings and prepared reports",
-      "Utilized MS Excel and CRM tools to streamline workflows",
+      "Managed supply chain and customer support operations using SAP Business ByDesign and Synergy CRM",
+      "Led meetings, prepared reports, and resolved issues",
+      "Improved workflows using Excel and CRM tools",
     ],
   },
 ];

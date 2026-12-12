@@ -50,7 +50,7 @@ const Hero = ({ focusInput }: { focusInput: () => void }) => {
               transition={{ delay: 0.2 }}
             >
               <Sparkles size={16} className="mr-2" />
-              <span className="text-sm font-medium">Front-End Developer</span>
+              <span className="text-sm font-medium">Software Engineer</span>
             </motion.div>
 
             <motion.h1
