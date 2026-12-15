@@ -10,7 +10,7 @@ function App() {
   return (
     <MotionConfig reducedMotion="user">
       <Navbar />
-      <main className="mx-auto max-w-6xl px-4 sm:px-6">
+      <main className="mx-auto max-w-7xl px-4 sm:px-6">
         <Hero />
         <FeaturedProjects />
         <Experience />

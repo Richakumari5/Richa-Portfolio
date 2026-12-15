@@ -4,17 +4,17 @@ import { Github, Linkedin, Mail, Phone, Send } from "lucide-react";
 import { profile } from "../data/content";
 
 const field =
-  "w-full rounded-lg border border-white/15 bg-white/5 px-4 py-3 text-sm text-white placeholder:text-zinc-500 focus:border-lime focus:outline-none focus:ring-1 focus:ring-lime";
+  "block min-w-0 max-w-full w-full rounded-lg border border-white/15 bg-white/5 px-4 py-3 text-sm text-white placeholder:text-zinc-500 focus:border-lime focus:outline-none focus:ring-1 focus:ring-lime";
 
 const links = [
-  { label: profile.email, href: `mailto:${profile.email}`, Icon: Mail },
+  { label: profile.email, href: profile.emailLink, Icon: Mail },
   { label: profile.phone, href: `tel:${profile.phone.replace(/\s/g, "")}`, Icon: Phone },
   { label: "LinkedIn", href: profile.linkedin, Icon: Linkedin },
-  { label: "GitHub", href: profile.github, Icon: Github },
+  ...(profile.github ? [{ label: "GitHub", href: profile.github, Icon: Github }] : []),
 ];
 
 const Contact = () => {
-  const [status, setStatus] = useState<"idle" | "sending" | "success" | "error">("idle");
+  const [status, setStatus] = useState<"idle" | "sending" | "success" | "fallback" | "error">("idle");
 
   const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -31,20 +31,35 @@ const Contact = () => {
       setStatus("success");
     } catch (error) {
       console.error("Contact form failed", error);
-      setStatus("error");
+      const data = new FormData(form);
+      const subject = `Portfolio enquiry from ${data.get("name") || "a visitor"}`;
+      const body = [
+        `Name: ${data.get("name") || ""}`,
+        `Email: ${data.get("email") || ""}`,
+        "",
+        String(data.get("message") || ""),
+      ].join("\n");
+      const gmailUrl = new URL("https://mail.google.com/mail/");
+      gmailUrl.searchParams.set("view", "cm");
+      gmailUrl.searchParams.set("fs", "1");
+      gmailUrl.searchParams.set("to", profile.email);
+      gmailUrl.searchParams.set("su", subject);
+      gmailUrl.searchParams.set("body", body);
+      window.open(gmailUrl.toString(), "_blank", "noopener,noreferrer");
+      setStatus("fallback");
     }
   };
 
   return (
-    <section id="contact" className="pt-24">
-      <div className="card grid gap-12 md:p-10 lg:grid-cols-2">
-        <div>
-          <h2 className="font-display text-4xl font-semibold leading-tight md:text-5xl">
+    <section id="contact" className="section-space pb-10">
+      <div className="card grid min-w-0 gap-12 md:p-10 lg:grid-cols-2">
+        <div className="min-w-0">
+          <p className="section-kicker">Have a role in mind? / 05</p>
+          <h2 className="mt-3 font-display text-4xl font-semibold leading-tight md:text-5xl">
             Let's build something <span className="text-lime">great.</span>
           </h2>
           <p className="mt-5 max-w-md text-zinc-400">
-            Hiring for React, React Native or a full stack team where I can grow? I'd love to hear
-            from you.
+            Looking for a MERN Stack Developer for a product team? I'd love to hear from you.
           </p>
           <ul className="mt-8 space-y-3">
             {links.map(({ label, href, Icon }) => (
@@ -53,19 +68,19 @@ const Contact = () => {
                   href={href}
                   target={href.startsWith("http") ? "_blank" : undefined}
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-3 break-all text-zinc-300 transition-colors hover:text-white"
+                  className="inline-flex min-w-0 max-w-full items-center gap-3 text-zinc-300 transition-colors hover:text-white"
                 >
                   <span className="rounded-full bg-white/10 p-2">
                     <Icon size={16} />
                   </span>
-                  {label}
+                  <span className="min-w-0 break-all">{label}</span>
                 </a>
               </li>
             ))}
           </ul>
         </div>
 
-        <form onSubmit={handleSubmit} className="space-y-4">
+        <form onSubmit={handleSubmit} className="min-w-0 space-y-4">
           <label className="block text-sm">
             <span className="mb-2 block">Name</span>
             <input name="name" required className={field} placeholder="Your name" />
@@ -88,6 +103,7 @@ const Contact = () => {
           </button>
           <p aria-live="polite" className="text-center text-sm">
             {status === "success" && <span className="text-green-400">Message sent successfully!</span>}
+            {status === "fallback" && <span className="text-lime">Gmail draft opened — click Send to deliver your message.</span>}
             {status === "error" && <span className="text-red-400">Couldn't send. Please email me directly.</span>}
           </p>
         </form>

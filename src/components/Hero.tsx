@@ -1,110 +1,46 @@
+import { ArrowDown, ArrowUpRight, Github, Linkedin, Mail } from "lucide-react";
 import { motion } from "framer-motion";
-import { ArrowDown, ArrowUpRight, Github, Linkedin, Mail, MapPin } from "lucide-react";
-import type { ReactNode } from "react";
-import { learning, profile, yearsOfExperience } from "../data/content";
-
-const stack = ["React", "React Native", "TypeScript", "Redux", "GraphQL", "REST APIs", "WebSockets", "Tailwind", "Tamagui", "Playwright"];
-
-const Tile = ({ children, className = "", delay = 0 }: { children: ReactNode; className?: string; delay?: number }) => (
-  <motion.div
-    className={`card ${className}`}
-    initial={{ opacity: 0, y: 20 }}
-    animate={{ opacity: 1, y: 0 }}
-    transition={{ duration: 0.5, delay }}
-  >
-    {children}
-  </motion.div>
-);
+import { profile } from "../data/content";
 
 const socials = [
   { label: "LinkedIn", href: profile.linkedin, Icon: Linkedin },
-  { label: "GitHub", href: profile.github, Icon: Github },
-  { label: "Email", href: `mailto:${profile.email}`, Icon: Mail },
+  ...(profile.github ? [{ label: "GitHub", href: profile.github, Icon: Github }] : []),
+  { label: "Email", href: profile.emailLink, Icon: Mail },
 ];
 
+const skillsLoop = ["React.js", "Node.js", "TypeScript", "Express.js", "PostgreSQL", "REST APIs", "WebAuthn", "Socket.IO"];
+
 const Hero = () => (
-  <section id="top" className="grid gap-4 md:grid-cols-4">
-    <Tile className="relative overflow-hidden md:col-span-3 md:row-span-2 md:p-10">
-      <div aria-hidden className="absolute -right-24 -top-24 h-80 w-80 rounded-full bg-iris/30 blur-3xl" />
-      <div className="relative flex h-full flex-col justify-between gap-8">
-        <p className="inline-flex items-center gap-2 self-start rounded-full border border-white/10 px-3 py-1 text-sm text-zinc-300">
-          <span className="relative flex h-2 w-2">
-            <span className="absolute h-full w-full animate-ping rounded-full bg-lime opacity-70" />
-            <span className="relative h-2 w-2 rounded-full bg-lime" />
-          </span>
-          React · React Native · growing into full stack
-        </p>
-        <div>
-          <h1 className="font-display text-4xl font-semibold leading-[1.05] tracking-tight sm:text-5xl lg:text-6xl">
-            Complex data in. <span className="text-lime">Clear screens</span> out.
-          </h1>
-          <p className="mt-5 max-w-xl text-zinc-400">
-            React and React Native developer building web and mobile products, now growing into
-            full stack.
-          </p>
+  <section id="top" className="relative overflow-hidden pb-20 pt-10 md:pb-28 md:pt-20">
+    <div aria-hidden className="hero-glow absolute -left-32 top-0 h-80 w-80 rounded-full bg-lime/15 blur-3xl" />
+    <div aria-hidden className="hero-glow absolute right-0 top-24 h-72 w-72 rounded-full bg-lime/10 blur-3xl" />
+    <div className="relative grid items-center gap-12 lg:grid-cols-[1.15fr_.85fr] lg:gap-20">
+      <div>
+        <motion.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: .5 }} className="mb-5 flex flex-wrap items-center gap-2 text-sm">
+          <span className="availability-pill inline-flex items-center gap-2 rounded-full border px-3.5 py-2"><span className="h-2 w-2 rounded-full bg-lime shadow-[0_0_12px_#c6f36b]" /> Available Pan India</span>
+          <span className="joiner-pill rounded-full border px-3.5 py-2">Immediate joiner</span>
+          <span className="experience-pill rounded-full border px-3.5 py-2">1.5+ years experience</span>
+          <span className="location-label inline-flex items-center rounded-full px-1 py-2">Hyderabad, India</span>
+        </motion.div>
+        <div className="role-label mb-5 inline-flex items-center gap-2 rounded-full border px-3.5 py-2 text-[11px] font-semibold uppercase tracking-[.12em]"><span className="h-1.5 w-1.5 rounded-full bg-lime" /> MERN stack developer <span className="role-divider">/</span> React + Node</div>
+        <motion.h1 initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: .7, delay: .1 }} className="hero-title max-w-5xl font-display text-[clamp(3.5rem,6vw,6.5rem)] font-medium leading-[.94] tracking-[-.065em]">Building secure, scalable <span className="hero-accent">full-stack products.</span></motion.h1>
+        <p className="mt-8 max-w-xl text-base leading-7 text-zinc-400 md:text-lg">I&apos;m Richa — a full-stack engineer turning complex workflows into secure, scalable and thoughtful web experiences.</p>
+        <div className="mt-9 flex flex-wrap items-center gap-3">
+          <a href="#projects" className="group inline-flex items-center gap-3 rounded-full bg-lime px-6 py-3.5 text-sm font-semibold text-ink transition hover:scale-[1.02] hover:bg-white">Explore my work <ArrowDown size={17} className="transition-transform group-hover:translate-y-0.5" /></a>
+          <a href="#contact" className="inline-flex items-center gap-2 rounded-full border border-white/15 px-6 py-3.5 text-sm font-semibold text-zinc-200 transition hover:border-lime hover:text-lime">Let&apos;s talk <ArrowUpRight size={17} /></a>
         </div>
-        <div className="flex flex-wrap gap-3">
-          <a href="#projects" className="inline-flex items-center gap-2 rounded-full bg-white px-6 py-3 text-sm font-semibold text-ink transition hover:bg-lime">
-            View my work <ArrowDown size={16} />
-          </a>
-          <a href="#contact" className="inline-flex items-center gap-2 rounded-full border border-white/15 px-6 py-3 text-sm font-semibold transition hover:border-white">
-            Get in touch <ArrowUpRight size={16} />
-          </a>
-        </div>
+        <div className="mt-12 flex items-center gap-5">{socials.map(({ label, href, Icon }) => <a key={label} href={href} aria-label={label} target={href.startsWith("http") ? "_blank" : undefined} rel="noopener noreferrer" className="text-zinc-500 transition hover:text-lime"><Icon size={18} /></a>)}<span className="h-px w-16 bg-white/10" /><span className="text-xs text-zinc-500">Scroll to discover</span></div>
       </div>
-    </Tile>
-
-    <Tile className="relative min-h-72 overflow-hidden !p-0 md:row-span-2" delay={0.08}>
-      <img
-        src={profile.photo}
-        alt={profile.name}
-        className="absolute inset-0 h-full w-full origin-[48%_34%] scale-125 object-cover"
-      />
-      <p className="absolute bottom-3 left-3 inline-flex items-center gap-1.5 rounded-full bg-ink/80 px-3 py-1.5 text-xs backdrop-blur">
-        <MapPin size={13} className="text-lime" /> {profile.location}
-      </p>
-    </Tile>
-
-    <Tile delay={0.14}>
-      <p className="font-display text-5xl font-semibold">{yearsOfExperience}+</p>
-      <p className="mt-2 text-sm text-zinc-400">Years building software</p>
-    </Tile>
-    <Tile className="!border-transparent !bg-lime text-ink" delay={0.18}>
-      <p className="font-display text-5xl font-semibold">30%</p>
-      <p className="mt-2 text-sm font-medium">Faster development with reusable components</p>
-    </Tile>
-    <Tile className="!border-transparent !bg-iris text-ink" delay={0.22}>
-      <p className="text-sm font-medium">Currently learning</p>
-      <p className="mt-2 font-display text-2xl font-semibold leading-tight">{learning.join(" & ")}</p>
-    </Tile>
-    <Tile className="flex items-center justify-around" delay={0.26}>
-      {socials.map(({ label, href, Icon }) => (
-        <a
-          key={label}
-          href={href}
-          aria-label={label}
-          target={href.startsWith("http") ? "_blank" : undefined}
-          rel="noopener noreferrer"
-          className="rounded-full border border-white/10 p-3 transition hover:-translate-y-1 hover:border-lime hover:text-lime"
-        >
-          <Icon size={20} />
-        </a>
-      ))}
-    </Tile>
-
-    <Tile className="overflow-hidden !px-0 !py-4 md:col-span-4" delay={0.3}>
-      <div className="marquee flex w-max">
-        {[0, 1].map((copy) => (
-          <ul key={copy} aria-hidden={copy === 1} className="flex">
-            {stack.map((item) => (
-              <li key={item} className="flex items-center gap-8 pr-8 font-display text-lg text-zinc-300">
-                {item} <span className="text-lime">✦</span>
-              </li>
-            ))}
-          </ul>
-        ))}
+      <motion.div initial={{ opacity: 0, scale: .96, y: 18 }} animate={{ opacity: 1, scale: 1, y: 0 }} transition={{ duration: .7, delay: .15 }} className="floating-card relative mx-auto flex w-full max-w-sm flex-col items-center lg:ml-auto lg:-translate-y-8">
+        <div aria-hidden className="image-backdrop absolute inset-5 rounded-full bg-lime/35 blur-[1px]" />
+        <div className="hero-image-wrap relative aspect-square w-full max-w-[410px] overflow-hidden rounded-full border-[10px] border-white bg-white p-2 shadow-2xl shadow-lime/20"><div className="hero-image-shine" /><img src={profile.photo} alt={profile.name} className="relative h-full w-full rounded-full object-cover object-[center_13%] grayscale-[.08]" /></div>
+      </motion.div>
+    </div>
+    <div className="skills-marquee relative mt-20 overflow-hidden border-y border-ink/10 py-5">
+      <div className="skills-track flex w-max items-center gap-8">
+        {[...skillsLoop, ...skillsLoop].map((item, index) => <span key={`${item}-${index}`} className="flex items-center gap-8 whitespace-nowrap font-display text-sm font-medium text-zinc-500"><span className="h-2 w-2 rounded-full bg-lime" />{item}</span>)}
       </div>
-    </Tile>
+    </div>
   </section>
 );
 
